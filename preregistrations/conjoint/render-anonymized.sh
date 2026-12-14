@@ -7,7 +7,9 @@ src=osf-preregistration_JUSMER_conjoint2026.qmd
 out=osf-preregistration_conjoint2026_anonymized.qmd
 awk '
   /^author:/ { print "author: \"Anonymized for peer review\""; skip=1; next }
-  skip && /^  - / { next }
+  /^abstract-title:/ { next }
+  /^abstract:/ { skip=1; next }
+  skip && /^  / { next }
   { skip=0; print }
 ' "$src" > "$out"
 quarto render "$out"

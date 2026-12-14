@@ -1,12 +1,15 @@
 ---
 title: "Deservingness criteria in educational opportunities: A distributive conjoint experiment on scholarship allocation."
 subtitle: "OSF Preregistration"
-date: today
+date: 2026-11-24
 author: 
   - Juan Carlos Castillo
   - Andreas Laffert
   - Tomás Urzúa
 date-format: "DD MMMM, YYYY"
+abstract-title: "Cite as"
+abstract: |
+  Castillo, J. C., Laffert, A., & Urzúa, T. (2026, November 24). *Deservingness criteria in educational opportunities: A distributive conjoint experiment on scholarship allocation*. Retrieved from [osf.io/xd3h5](https://osf.io/xd3h5)
 format:
   html:
     toc: true
@@ -21,8 +24,8 @@ format:
     filters:
       - br2newline.lua   # turns <br> in table cells into LaTeX line breaks
 editor: source
-bibliography: "../input/bib/jusmer.bib"
-csl: "../input/bib/apa6.csl"
+bibliography: "../../input/bib/jusmer.bib"
+csl: "../../input/bib/apa6.csl"
 ---
 
 This document contains the preregistration of the study "Deservingness criteria in educational opportunities: A distributive conjoint experiment on scholarship allocation.", submitted to OSF on November 24th, 2026. 

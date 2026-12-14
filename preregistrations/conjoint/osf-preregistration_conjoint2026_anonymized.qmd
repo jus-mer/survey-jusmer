@@ -1,7 +1,7 @@
 ---
 title: "Deservingness criteria in educational opportunities: A distributive conjoint experiment on scholarship allocation."
 subtitle: "OSF Preregistration"
-date: today
+date: 2026-11-24
 author: "Anonymized for peer review"
 date-format: "DD MMMM, YYYY"
 format:
@@ -18,8 +18,8 @@ format:
     filters:
       - br2newline.lua   # turns <br> in table cells into LaTeX line breaks
 editor: source
-bibliography: "../input/bib/jusmer.bib"
-csl: "../input/bib/apa6.csl"
+bibliography: "../../input/bib/jusmer.bib"
+csl: "../../input/bib/apa6.csl"
 ---
 
 This document contains the preregistration of the study "Deservingness criteria in educational opportunities: A distributive conjoint experiment on scholarship allocation.", submitted to OSF on November 24th, 2026. 
