@@ -2,16 +2,13 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.38">
+<meta name="generator" content="quarto-1.8.25">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>4&nbsp; Survey implementation – JUSMER Survey Methodological Manual</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -37,14 +34,15 @@ ul.task-list li input[type="checkbox"] {
 <link href="./03-questionnaire-desing.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7b89279ff1a6dce999919e0e67d4d9ec.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6d9b7bfa21341ecc38490f88f4166787.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-4184f017e24898c52ba8423bde4bbb91.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -98,7 +96,9 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
-    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="./index.html" class="sidebar-logo-link">
+      </a>
     <div class="sidebar-title mb-0 py-0">
       <a href="./">JUSMER Survey Methodological Manual</a> 
         <div class="sidebar-tools-main">
@@ -337,12 +337,17 @@ ul.task-list li input[type="checkbox"] {
 </tbody>
 </table>
 <ul>
-<li>Modules and their pages in <code>survey.qmd</code>: Meritocracy = <code>merit-1</code>, <code>merit-2</code>; Attitudes towards inequality = <code>clasicos</code>, <code>reflex</code>, <code>prospective</code>, <code>ranking</code>; Perception of public and private services = <code>decomodifica</code>, <code>lucro</code>; Deservingness = <code>deserve-1</code> to <code>deserve-7</code>.</li>
+<li>Modules and their pages in <code>survey.qmd</code>: Meritocracy = <code>merit_page_1</code>, <code>merit_page_2</code>; Attitudes towards inequality = <code>clasicos</code>, <code>reflex</code>, <code>prospective</code>, <code>ranking</code>; Perception of public and private services = <code>decomodifica</code>, <code>lucro</code>; Deservingness = <code>deserve_1</code> to <code>deserve_7</code>.</li>
 <li>The routing between modules is implemented with <code>sd_skip_if()</code> in <code>app.R</code> (forward jumps) and the <code>page_next</code> of <code>sd_nav()</code> in <code>survey.qmd</code> (backward jumps), since <code>sd_skip_if()</code> can only jump to pages that come later in <code>survey.qmd</code>.</li>
 </ul></li>
 <li>Ranking of public investment areas (<code>ranking_politicas</code>): the order in which its 5 items are displayed is randomized for each respondent, and kept if the respondent resumes the survey (cookies). Answers are stored one variable per area (<code>ranking_politicas_educacion</code>, <code>ranking_politicas_salud</code>, etc.), regardless of the order shown.
 <ul>
 <li><code>ranking_order</code>: order in which the 5 rows were displayed, one letter per area: E = Educación (education), H = Salud (health), P = Pensiones (pensions), S = Salas cunas (nurseries), C = Carreteras (roads). E.g. <code>HCESP</code> means Salud was shown first and Pensiones last.</li>
+</ul></li>
+<li>Migration (<code>pais_madre</code>): added on November 23, 2026, during fieldwork, on the final page right after <code>educ_padres</code>. It asks “¿En qué país vivía su madre cuando usted nació?” with the categories 1 = Chile, 2 = Venezuela, 3 = Bolivia, 4 = Perú, 5 = Colombia, 6 = Haití, 7 = Ecuador, 8 = Argentina, 9 = República Dominicana, 10 = España, 11 = Brasil, 12 = Cuba, 13 = Paraguay and 14 = Otro. It is required.
+<ul>
+<li>If the respondent chooses “Otro”, an optional text box (<code>pais_madre_otro</code>) appears to specify the country.</li>
+<li>Respondents who completed the survey before that date have both variables empty.</li>
 </ul></li>
 </ul></li>
 <li>Redirects: at the end of the survey, respondents are sent back to the fieldwork company’s panel (Nicequest) so it can assign the reward for participating. Each respondent arrives with their panel identifier in the survey link (<code>?id_user=...</code>), which is stored in the variable <code>id_user</code> and sent back as the <code>ticket</code> parameter of the redirect.
