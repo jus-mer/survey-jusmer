@@ -1,0 +1,250 @@
+---
+title: "Out-of-pocket redistribution: Deservingness, meritocracy and support for the inclusion of non-paying members in private schools and health insurance."
+subtitle: "OSF Preregistration (DRAFT)"
+date: today
+author:
+  - Tomás Urzúa
+  - Juan Carlos Castillo
+date-format: "DD MMMM, YYYY"
+format:
+  html:
+    toc: true
+    number-sections: true
+    html-math-method: katex
+    embed-resources: true
+    theme: cosmo
+  pdf:
+    toc: true
+    number-sections: true
+    geometry: margin=2.5cm
+    filters:
+      - br2newline.lua   # turns <br> in table cells into LaTeX line breaks
+editor: source
+bibliography: "../../input/bib/jusmer.bib"
+csl: "../../input/bib/apa6.csl"
+---
+
+<!-- DRAFT. Items, ids and wording are taken from the fielded wave 1 questionnaire (surveys/ola1/survey.qmd). Hypotheses are proposals to be discussed. -->
+
+This document contains the preregistration of the study "Out-of-pocket redistribution: Deservingness, meritocracy and support for the inclusion of non-paying members in private schools and health insurance." It uses data from the first wave of the JUSMER survey.
+
+# Study information
+
+## Title
+
+Out-of-pocket redistribution: Deservingness, meritocracy and support for the inclusion of non-paying members in private schools and health insurance.
+
+## Description
+
+In Chile, education and health are provided by both public and private institutions, and access to private provision depends on the ability to pay. This study asks how far people support opening privately paid services to those who cannot pay, and how much they are willing to pay themselves to make that possible. Three hypothetical scenarios measure this support. In education, respondents imagine their child attends a private school with 100 students, state how many students should be admitted without paying, and how much more of the monthly fee they would pay to support them. In health, respondents imagine their private health insurance plan (Isapre) is considering admitting 10% of people who cannot afford it, and state how much more of their own contribution they would pay.
+
+We relate these answers to two sets of beliefs. The first are deservingness orientations: the criteria people apply when judging who should receive social benefits, following the CARIN framework and its recast as NICER (need, control, effort, reciprocity, attitude, identity) [@oorschot_who_2000; @meuleman_welfare_2020; @knotz_recast_2022]. The second are perceptions and preferences about meritocracy and privilege [@castillo_multidimensional_2023]. The beneficiaries in the three scenarios are defined only by their inability to pay. They have not contributed to the school or the insurance plan, and nothing is said about why they cannot pay or what they do about it. Respondents who make support conditional on contribution, responsibility or effort should therefore be less willing to include them and to pay for them. Respondents who believe that rewards in Chile follow merit should also be less willing, since they are more likely to see the inability to pay as deserved.
+
+## Background and rationale
+
+Most of the literature regarding willingness to pay for others' access to services has focused on public services, and on health care in particular. Besides, the source of the funds is usually a tax or a social insurance contribution, which is not the case in our scenarios. The following paragraphs summarize the relevant literature.
+
+**Willingness to pay for public services.** A body of comparative survey research asks whether citizens are willing to pay more taxes to fund health care and education. Support is moderate and varies across countries [@gugushvili_determinants_2022]. At the individual level, willingness to pay rises with education, subjective social status and satisfaction with how the services perform [@gugushvili_determinants_2022], and with trust in institutions, an effect stronger for universal services such as health and education than for helping the needy [@habibov_does_2018]. Its relation with income and education depends on ideology: positive on the left, negative on the right [@jacques_explaining_2023]. Expectations of upward mobility lower the willingness to pay for public education and health care [@wiese_willingness_2024]. In health, the willingness to pay taxes increases with income [@azar_income_2018] and with humanitarian values, and decreases with risk exposure [@maldonado_risk_2019]. In education, support for more spending is high but drops considerably once respondents face realistic budget constraints [@busemeyer_public_2017], although many are willing to pay additional taxes for some educational sectors [@busemeyer_investing_2018]. The gap between supporting a policy and paying for it is the distinction our design makes between $Y_1$ (how many non-paying students should be admitted) and $Y_2$ (how much more the respondent would pay for them).
+
+**Solidarity and deservingness.** The willingness to pay for others' access is a direct measure of solidarity, and deservingness theory holds that this solidarity is conditional on who the beneficiaries are [@oorschot_who_2000; @oorschot_making_2006]. Research on health care financing has applied this idea explicitly. In the Netherlands, most people state that they are willing to pay for the health care costs of others, but less so when health problems result from lifestyle choices, that is, when beneficiaries are seen as responsible for their situation [@kooijman_solidarity_2018]. In a discrete choice experiment, medical need was the most important criterion for allocating collectively financed health care, followed by financial capacity, lifestyle and cooperation with treatment [@vanderaa_varying_2018]. Vignette evidence from Germany shows that control and economic need shape who is expected to bear the costs of treatment [@baute_healthcare_2025]. In Norway, the willingness to contribute on a solidaristic basis, a dimension of health system legitimacy distinct from satisfaction and from support for state involvement, is explained by both self-interest and ideological beliefs [@martinussen_lets_2022]. These studies concern public or social insurance financed through taxes or premiums. Our scenarios ask instead about paying for others' inclusion within a privately paid service to which the respondent belongs, which, to our knowledge, has not been studied.
+
+**Meritocracy.** Beliefs about meritocracy are among the strongest correlates of attitudes towards redistribution. Perceiving that society is meritocratic reduces support for redistribution [@tejero-peregrina_perceived_2025] and weakens the link between perceived inequality and support for redistributive policies [@garcia-sanchez_attitudes_2020]. Belief that schools are meritocratic legitimizes social class inequality and lowers support for affirmative action in university admission [@batruch_belief_2022]. In Chile, meritocratic beliefs are associated with market justice preferences in health, pensions and education already among school students [@castillo_socialization_2024].
+
+**The Chilean context.** Chile's education and health systems are among the most market-oriented in the world. The 2015 School Inclusion Law ended co-payment, selection and for-profit provision in publicly subsidized private schools [@cummings_chiles_2023], and its new admission system confronted families with competing notions of educational justice [@hernandez_school_2023]. Fee-paying private schools remain outside these rules, and access to private health insurers (Isapres) depends on the ability to pay, with premiums that have historically varied with individual risk. The scenarios therefore ask respondents to extend to the private sector a principle of inclusion that is publicly debated in Chile.
+
+### Central concepts:
+
+- **Inclusion.** The number of non-paying students that should be admitted to a private school, and the willingness to pay for them.
+- **Willingness to pay.** The additional percentage of the monthly school fee or health
+- **Deservingness.** The criteria people apply when judging who should receive social benefits, following the CARIN framework and its recast as NICER (need, control, effort, reciprocity, attitude, identity) [@oorschot_who_2000; @meuleman_welfare_2020; @knotz_recast_2022].
+- **Meritocracy.** Perceptions and preferences about whether people are rewarded for their effort and talent, and whether it is acceptable that people with rich parents or good contacts do better in life [@castillo_multidimensional_2023].
+- **Political orientation.** Self-placement on a left–right scale, which is associated with redistributive preferences and willingness to pay for public services [@jacques_explaining_2023; @martinussen_lets_2022; @habibov_does_2018].
+- **Objective status**: household income and education.
+- **Subjective status**: self-placement on a 0–10 ladder of social status, which is associated with willingness to pay for public services [@gugushvili_determinants_2022; @azar_income_2018].
+
+
+## Hypotheses (renumerar al final cuando estén todas)
+
+The study has three outcomes (see Measured variables):
+
+- $Y_1$, **inclusion** (`dec_1`): number of non-paying students, out of 100, that should be admitted to the private school.
+- $Y_2$, **willingness to pay, education** (`dec_2`): additional percentage of the monthly school fee the respondent would pay to support non-paying students.
+- $Y_3$, **willingness to pay, health** (`dec_3`): additional percentage of the health insurance contribution the respondent would pay so that 10% of people who cannot afford the plan can join it.
+
+Each hypothesis is tested separately for each outcome. Unless stated otherwise, hypotheses are directional and hold for $Y_1$ and $Y_2$. For $Y_3$ (health), Blocks A and B are replaced by the health-specific hypotheses HS1–HS12 below.
+
+### Block A: Meritocracy and privilege (@JC)
+
+Perceptions and preferences are measured with the scale of @castillo_multidimensional_2023.
+
+- **H1 (Meritocracy perception).** Respondents who perceive that people in Chile are rewarded for their effort and talent support less inclusion and are willing to pay less: $\beta_{\text{merit perc}} < 0$. If rewards follow merit, the inability to pay is more likely to be seen as deserved.
+- **H2 (Privilege perception).** Respondents who perceive that people with rich parents or good contacts do better in life support more inclusion and are willing to pay more: $\beta_{\text{privilege perc}} > 0$. If outcomes depend on family background, the inability to pay is more likely to be seen as undeserved.
+- **H3 (Meritocracy preference).** Respondents who prefer that effort and talent be rewarded support less inclusion and are willing to pay less: $\beta_{\text{merit pref}} < 0$.
+- **H4 (Privilege preference).** Respondents who find it acceptable that people with rich parents or good contacts do better in life support less inclusion and are willing to pay less: $\beta_{\text{privilege pref}} < 0$. Accepting advantages based on origin implies accepting that access to private services follows the ability to pay.
+
+### Block B: Deservingness orientations (@TU)
+
+
+### Block C: Market justice (@TU)
+
+### Block D: Private-public services (@TU)
+
+### Block E: Political orientation and status (@JC)
+
+- **H_ (Political orientation).** Respondents on the right support less inclusion and are willing to pay less: $\beta_{\text{right}} < 0$. Political orientation is associated with redistributive preferences and willingness to pay for public services [@jacques_explaining_2023; @martinussen_lets_2022; @habibov_does_2018].
+- **H_ (Subjective status).** Respondents with higher subjective social status support less inclusion and are willing to pay less: $\beta_{\text{status}} < 0$. Subjective status is associated with willingness to pay for public services [@gugushvili_determinants_2022; @azar_income_2018].
+- **H_ (Objective status-income).** Respondents with higher household income support less inclusion and are willing to pay less: $\beta_{\text{income}} < 0$. Income is associated with willingness to pay for public services [@azar_income_2018].
+- **H_ (Objective status-education).** Respondents with higher education support more inclusion and are willing to pay more: $\beta_{\text{education}} > 0$. Education is associated with willingness to pay for public services [@gugushvili_determinants_2022] and redistribution in general.
+
+
+# Design plan
+
+## Study type
+
+Observational study: cross-sectional analysis of survey data (wave 1 of the JUSMER panel).
+
+## Blinding
+
+No blinding is involved in this study.
+
+## Study design
+
+**Dependent variables:** The three outcome items belong to the module "Perception of public and private services" ("Percepción de servicios públicos y privados"), which is fielded after the conjoint module. Respondents are randomly assigned to one of two survey forms that differ in the order of the four subsequent modules: form A presents meritocracy, attitudes towards inequality, perception of services and deservingness; form B presents deservingness, perception of services, attitudes towards inequality and meritocracy. In form A the meritocracy items precede the outcomes and the deservingness items follow them; in form B the order is reversed. Item order within the module is fixed. Survey form is included as a control in all models, and its interaction with the predictors is examined as a robustness check. The module is introduced as follows: *"The following questions present hypothetical situations about access to education and health services. In each case, we ask you to imagine that you are in the situation described and indicate what you would do. There are no right or wrong answers; we only want to know your opinion."* The original Spanish wording of the introductions and items is given in the Appendix.
+
+The health item is presented first, then the two education items, which are introduced by the sentence *"In Chile, a policy is being implemented under which private schools must accept a percentage of students who cannot pay. In this regard:"*. `dec_2` is shown only to respondents who answer `dec_1` with a value above 0.
+
+All respondents answer the scenarios, regardless of their own health insurance (Isapre or FONASA) or whether they have children in school.
+
+## Randomization
+
+No randomization is involved in this study.
+
+# Sampling plan
+
+## Existing data
+
+Registration prior to creation of the dataset and after a soft-launch of the survey with few cases in order to address some final implementation and viability issues. <!-- TODO: update to the actual state of data collection at the time of registration. -->
+
+## Data collection procedures
+
+Online survey programmed in `surveydown`, administered to a Chilean adult sample target of 4,500 cases by a commercial panel provider (Netquest), with quotas. The survey was deployed in Posit Cloud and the data was collected and saved in a Supabase database. The survey is in Spanish and takes approximately 20 minutes to complete.
+
+## Sample size
+
+4,500 respondents in the first wave.
+
+## Sample size rationale
+
+The sample size is set by the conjoint experiment fielded in the same survey (see the preregistration of that study). With 4,500 respondents, a two-sided test at $\alpha = .05$ has 80% power to detect a standardized coefficient of about 0.04 in a regression with ten predictors. <!-- TODO: check with the expected n for Y2, which is only asked when Y1 > 0. -->
+
+## Stopping rule
+
+Data collection stops when the panel provider delivers the target number of completed interviews within the quota cells.
+
+# Variables
+
+## Manipulated variables
+
+None.
+
+## Measured variables
+
+**Outcomes.** All three are answered on a slider from 0 to 100 in steps of 5, starting at 0, with a separate "Prefer not to answer" option. Wordings below are English translations; the original Spanish wording is in @tbl-outcomes-es (Appendix).
+
+| Outcome | Item | Wording | Scale |
+|---|---|---|---|
+| $Y_3$ WTP health | `dec_3` | Imagine that you are on an Isapre plan that is considering giving access to 10% of people on your same plan who cannot afford it. To do so, you would have to pay an additional amount on top of your contribution. In that situation, how much more would you be willing to pay? | 0–100% of the contribution |
+| $Y_1$ Inclusion | `dec_1` | Imagine that your child attends a private school with an enrolment of 100 students. How many students do you think should be admitted without paying at this school? | 0–100 students |
+| $Y_2$ WTP education | `dec_2` | For those students to be admitted to the school, how much more of the monthly fee would you be willing to pay in order to support students who do not pay? | 0–100% of the fee; only if `dec_1` > 0 |
+
+*Note.* Items are listed in their order of presentation in the survey. Item ids (`dec_1`–`dec_3`) and outcome labels ($Y_1$–$Y_3$) follow an earlier version of the questionnaire, in which the education items came before the health item.
+
+**Predictors.** Deservingness items (Block A) and the meritocracy scale `merit_1`–`merit_8` (Block B), all on a 5-point agreement scale (1 = Strongly disagree, 5 = Strongly agree), with "Don't know" and "Prefer not to answer" options.
+
+**Controls.** Sex (`sexo`), age (from `year_of_birth`), education (`education`), household income (`income`), subjective social status (`estatus_subjetivo`, 0–10), political orientation (`posicion_politica`, 0–10, left–right), health insurance (`salud_prov`: FONASA / Isapre), type of school attended (`educ_prov`: private / subsidized / public) and survey form (`version_encuesta`: A / B; see Study design).
+
+## Indices
+
+Deservingness orientations and meritocracy beliefs are treated as latent factors and estimated with confirmatory factor analysis (CFA) [@brown_confirmatory_2015]. Items are treated as ordinal and the models are estimated with weighted least squares with mean- and variance-adjusted standard errors (WLSMV) in the R package `lavaan` [@rosseel_lavaan_2012]. "Don't know" and "Prefer not to answer" are set to missing, and missing responses are handled with pairwise deletion.
+
+**Deservingness orientations (Block B).** A model with six correlated factors, one per criterion: need (`nec_1`–`nec_3`), control (`control_1`, `control_2`), effort (`esf_1`, `esf_2`), reciprocity (`reciproc_1`–`reciproc_3`), attitude (`actitud_1`, `actitud_2`) and identity (`id_1`–`id_3`). `control_1` and `id_2` are reverse-coded before estimation, so that higher values mean stronger endorsement of the criterion as a condition for receiving benefits. Factors with two indicators are identified through their correlations with the other factors.
+
+**Meritocracy and privilege (H1–H4).** A model with four correlated factors, following @castillo_multidimensional_2023: meritocracy perception (`merit_1`, `merit_2`), privilege perception (`merit_3`, `merit_4`), meritocracy preference (`merit_5`, `merit_6`) and privilege preference (`merit_7`, `merit_8`).
+
+**Model fit.** Fit is evaluated with CFI and TLI (≥ .95 good, ≥ .90 acceptable), RMSEA (≤ .06 good, ≤ .08 acceptable) and SRMR (≤ .08). If fit is not acceptable, we inspect modification indices and add only theoretically justified residual correlations (for example, between reverse-coded items), and report every modification. No factor used in a confirmatory hypothesis is dropped. We report standardized loadings, factor correlations and the composite reliability (ω) of each factor. As a further check, we test measurement invariance across the two survey forms (configural, metric and scalar), because the order of the modules differs between forms (see Study design).
+
+**Use in the analyses.** The measurement models are first estimated on their own to assess fit and invariance. In the confirmatory analyses they are not replaced by scores: they are incorporated into the structural equation models described in the Analysis plan, so that the latent factors predict the outcomes directly and the estimates are corrected for measurement error. Factor scores and mean indices are used only in robustness checks and where a latent specification is not feasible (see Statistical models).
+
+# Analysis plan
+
+## Statistical models
+
+All confirmatory models are estimated in a structural equation modelling (SEM) framework in `lavaan` [@rosseel_lavaan_2012]. Each model combines the measurement models described in Indices with a structural part in which the outcome is regressed on the latent factors and on the observed covariates (status, political orientation and controls). Indicators are ordinal and outcomes and covariates are treated as continuous; models are estimated with WLSMV, which yields robust standard errors, and with survey weights if the panel provider supplies them. One model is estimated per outcome. We report the fit of each full model with the criteria given in Indices, and unstandardized and standardized structural coefficients.
+
+For $Y_1$ and $Y_2$ we estimate three models:
+
+1. **Model A:** the deservingness measurement model, with the five confirmatory factors (and identity) predicting the outcome jointly, plus controls (tests Block B).
+2. **Model B:** the meritocracy measurement model, with the four factors predicting the outcome jointly, plus controls (tests H1–H4).
+3. **Model C:** both measurement models, with all factors predicting the outcome jointly, plus controls (robustness).
+
+**Health models ($Y_3$).** Subjective status and political orientation may shape willingness to pay partly through deservingness orientations and meritocracy beliefs, so their total associations are estimated before those beliefs are added:
+
+1. **Model S1:** subjective status, political orientation and their interaction, plus sex, age, education, health insurance, type of school attended and survey form (tests HS6–HS8). This model has no latent variables and is estimated as a regression with robust (HC2) standard errors.
+2. **Model S2:** Model S1 plus both measurement models, with the six deservingness factors and the four meritocracy and privilege factors predicting $Y_3$ jointly (tests HS1–HS5, HS9–HS10).
+3. **Model S3:** Model S2 plus the interactions meritocracy perception × status, control × Isapre and reciprocity × Isapre (tests HS11–HS12).
+
+**Interactions with latent factors (Model S3).** Interactions with health insurance (HS12) are estimated as a multigroup SEM by insurance type (Isapre / FONASA), with loadings and thresholds constrained to be equal across groups; the hypothesis is tested with a one-sided Wald test of the difference between the group-specific coefficients of control and reciprocity. The interaction between meritocracy perception and status (HS11) is estimated with a latent product term built from double-mean-centred product indicators. If this model does not converge, it is estimated by OLS on standardized factor scores with their product term, and we report which specification was used.
+
+Status and political orientation are standardized before forming interactions. Respondents who do not place themselves on the left–right scale are excluded from these models; as a robustness check, they are kept with an indicator for non-placement. As a further robustness check, household income replaces subjective status.
+
+**$Y_2$ is conditional on $Y_1 > 0$.** The question on willingness to pay for education ($Y_2$) is shown only to respondents who would admit at least one non-paying student ($Y_1 > 0$). For respondents who answer $Y_1 = 0$, $Y_2$ is therefore missing by design, not by non-response. The confirmatory model for $Y_2$ is estimated only among respondents with $Y_1 > 0$, so its coefficients describe how much those who accept some inclusion are willing to pay. We report the size of this subsample and compare it with the full sample on the predictors and controls. Because this restriction may bias the estimates if the predictors also shape whether $Y_1 > 0$, we run two robustness checks:
+
+- (a) **Full sample with zeros:** respondents with $Y_1 = 0$ are assigned $Y_2 = 0$, on the assumption that someone who would admit no non-paying students would not pay anything for them, and the model is estimated on the full sample.
+- (b) **Two-part model:** the first part is a logit model for whether the respondent would admit any non-paying students ($Y_1 > 0$ versus $Y_1 = 0$); the second part is the linear model for $Y_2$ among those with $Y_1 > 0$. Both parts include the same predictors and controls, which shows whether a predictor works through the decision to admit any students, through the amount respondents are willing to pay, or both.
+
+**Robustness checks outside SEM.** All outcomes are bounded at 0 and 100 and are expected to pile up at 0. We re-estimate all models with standardized factor scores, and with standardized mean indices, in place of the latent factors: (a) by OLS with HC2 standard errors, (b) with a fractional logit (outcome divided by 100) and (c) with a two-part model (logit for any amount above 0, OLS for the amount among those above 0).
+
+## Transformations
+
+Outcomes are kept on their original 0–100 scale for the confirmatory models. Reverse-coded items are recoded before estimation (see Indices). Age is computed as 2026 minus year of birth. Education is coded as completed tertiary education (= 1) versus not (= 0).
+
+## Inference criteria
+
+One-sided tests at $\alpha = .05$ for directional hypotheses (H1–H8, the directional hypotheses of Block B, and HS1–HS12), and two-sided tests for non-directional hypotheses. As a robustness check, we apply the Holm correction within each block and outcome, and report which results survive it.
+
+## Data exclusion
+
+Respondents who fail the attention check are excluded. Results are also reported excluding speeders (completion time below one third of the median).
+
+## Missing data
+
+"Prefer not to answer" on an outcome is treated as missing for that outcome, and respondents with a missing outcome are excluded from that model. Missing responses on the indicators of the latent factors are handled with pairwise deletion under WLSMV; missing observed covariates lead to listwise deletion. No imputation. We report the share of "Prefer not to answer" on each outcome and whether it is related to the predictors.
+
+## Exploratory analysis
+
+- Identity orientation as a predictor of $Y_1$–$Y_3$.
+- Differences between the education and health scenarios: within-respondent comparison of $Y_2$ and $Y_3$ (same 0–100% scale).
+- Moderation by the respondent's own situation: Isapre versus FONASA for $Y_3$; type of school attended for $Y_1$ and $Y_2$.
+- Association between the number of students admitted ($Y_1$) and the willingness to pay for them ($Y_2$).
+- Possible spillover from the preceding conjoint task on scholarship allocation, which also asks respondents to distribute resources between applicants.
+
+# References
+
+::: {#refs}
+:::
+
+# Appendix: Original wording (Spanish) {.unnumbered}
+
+Module introduction: *"Las siguientes preguntas presentan situaciones hipotéticas sobre el acceso a servicios de educación y salud. En cada caso, le pedimos que imagine que usted está en la situación descrita e indique qué haría. No hay respuestas correctas ni incorrectas; solo queremos conocer su opinión."*
+
+Introduction to the education items: *"En Chile se está aplicando una política en que los colegios privados deben aceptar a un porcentaje de estudiantes que no pueden pagar. Al respecto:"*
+
+| Item | Original wording |
+|---|---|
+| `dec_3` | Imagine que usted está en un plan de Isapre que está evaluando dar acceso a un 10% de personas en su mismo plan que no pueden pagarlo. Para ello, usted debería pagar un monto adicional a su cotización. En tal situación, ¿cuánto más estaría dispuesto a pagar? |
+| `dec_1` | Imagine que su hijo/a asiste a un colegio privado que tiene una matrícula de 100 alumnos. ¿Cuántos alumnos cree Ud. que se deberían admitir sin pagar en este colegio? |
+| `dec_2` | Para que esos alumnos puedan ser admitidos en el colegio, ¿cuánto más estaría dispuesto a pagar de la mensualidad para poder apoyar a estudiantes que no pagan? |
+
+: Outcome items in the original Spanish, in order of presentation. Non-response option: "Prefiero no responder". {#tbl-outcomes-es}
+
+Response labels of the agreement scale used for the predictors: 1 = "Muy en desacuerdo", 5 = "Muy de acuerdo"; additional options "No sé" and "Prefiero no responder".
