@@ -51,14 +51,15 @@ This section is divided in two parts: the first part describes the survey progra
       - Respondents who completed the survey before that date have both variables empty.
   - Redirects: at the end of the survey, respondents are sent back to the fieldwork company's panel (Nicequest) so it can assign the reward for participating. Each respondent arrives with their panel identifier in the survey link (`?id_user=...`), which is stored in the variable `id_user` and sent back as the `ticket` parameter of the redirect.
     - Complete: when the respondent reaches the final page (`end_normal`), after a 3-second countdown, they are redirected to `https://transit.nicequest.com/transit/participation?tp=co_0&c=ok&ticket=<id_user>`.
-    - Quotafull: respondents whose quota is already full are sent, after the general information page (`demographics`), to the page `end_quotafull`, which redirects them after a 3-second countdown to `https://transit.nicequest.com/transit/participation?tp=qf_1&c=ok&ticket=<id_user>`.
+    - Quotafull: `app.R` includes a quota filter that, after the page `demographics`, sends respondents whose quota cell is full to the page `end_quotafull`, which redirects them after a 3-second countdown with `tp=qf_1`. The filter compares the answers to `sexo`, `year_of_birth` and `education` with targets counted in the database, where complete responses are the rows that reached the final page (`time_p_end_normal` not empty). The filter remained disabled throughout wave 1 (`cuotas_activas <- FALSE`), and the quotas were controlled by Netquest with its panel profile (see @sec-educ-sources).
       - Quotas are defined by category (e.g. women, men, age group, educational level), each with a target number of complete responses; a respondent is filtered out if any of the categories they belong to has already reached its target.
       - Complete responses are counted in the database as those that reached the final page (`time_p_end_normal` not empty).
     - Filterout: respondents who do not accept the informed consent are sent to the page `end_consent`, which redirects them after a 3-second countdown to `https://transit.nicequest.com/transit/participation?tp=fo_0&c=ok&ticket=<id_user>`.
     - Without an `id_user` in the link (e.g. local tests), no redirect is made and the final page only shows a closing message.
 - Deployment:
-  - Posit Cloud
-  - waiter
+  - Platform: the survey application (`app.R` and `survey.qmd`) runs on Posit Connect Cloud (`connect.posit.cloud`), account `jus-mer`, under the title "Encuesta JUSMER - Ola 1". The database credentials and the reCAPTCHA secret are defined as environment variables of the deployment and are not stored in the repository.
+  - Paid account: Connect Cloud measures the computing time of each application in usage credits. Credits accrue while the application is running, at a rate that depends on the CPU and memory assigned to it, and each plan includes a monthly maximum. Under the free plan, an application stops running when the monthly credits are exhausted and remains unavailable until the next usage period. Because the credits of the free plan were not sufficient to keep the survey available during fieldwork, the account was moved to the paid basic plan on november 2026.
+  - Loading screen: the `waiter` package displays a loading screen while the application starts.
 - Data:
   - Supabase
   - Server: 
