@@ -46,7 +46,7 @@ Most of the literature regarding willingness to pay for others' access to servic
 
 **Willingness to pay for public services.** A body of comparative survey research asks whether citizens are willing to pay more taxes to fund health care and education. Support is moderate and varies across countries [@gugushvili_determinants_2022]. At the individual level, willingness to pay rises with education, subjective social status and satisfaction with how the services perform [@gugushvili_determinants_2022], and with trust in institutions, an effect stronger for universal services such as health and education than for helping the needy [@habibov_does_2018]. Its relation with income and education depends on ideology: positive on the left, negative on the right [@jacques_explaining_2023]. Expectations of upward mobility lower the willingness to pay for public education and health care [@wiese_willingness_2024]. In health, the willingness to pay taxes increases with income [@azar_income_2018] and with humanitarian values, and decreases with risk exposure [@maldonado_risk_2019]. In education, support for more spending is high but drops considerably once respondents face realistic budget constraints [@busemeyer_public_2017], although many are willing to pay additional taxes for some educational sectors [@busemeyer_investing_2018]. The gap between supporting a policy and paying for it is the distinction our design makes between $Y_1$ (how many non-paying students should be admitted) and $Y_2$ (how much more the respondent would pay for them).
 
-**Solidarity and deservingness.** The willingness to pay for others' access is a direct measure of solidarity, and deservingness theory holds that this solidarity is conditional on who the beneficiaries are [@oorschot_who_2000; @oorschot_making_2006]. Research on health care financing has applied this idea explicitly. In the Netherlands, most people state that they are willing to pay for the health care costs of others, but less so when health problems result from lifestyle choices, that is, when beneficiaries are seen as responsible for their situation [@kooijman_solidarity_2018]. In a discrete choice experiment, medical need was the most important criterion for allocating collectively financed health care, followed by financial capacity, lifestyle and cooperation with treatment [@vanderaa_varying_2018]. Vignette evidence from Germany shows that control and economic need shape who is expected to bear the costs of treatment [@baute_healthcare_2025]. In Norway, the willingness to contribute on a solidaristic basis, a dimension of health system legitimacy distinct from satisfaction and from support for state involvement, is explained by both self-interest and ideological beliefs [@martinussen_lets_2022]. These studies concern public or social insurance financed through taxes or premiums. Our scenarios ask instead about paying for others' inclusion within a privately paid service to which the respondent belongs, which, to our knowledge, has not been studied.
+**Solidarity and deservingness.** The willingness to pay for others' access is a direct measure of solidarity, and deservingness theory holds that this solidarity is conditional on who the beneficiaries are [@oorschot_who_2000; @oorschot_making_2006]. Research on health care financing has applied this idea explicitly. In the Netherlands, most people state that they are willing to pay for the health care costs of others, but less so when health problems result from lifestyle choices, that is, when beneficiaries are seen as responsible for their situation [@kooijman_solidarity_2018]. In a discrete choice experiment, medical need was the most important criterion for allocating collectively financed health care, followed by financial capacity, lifestyle and cooperation with treatment [@vanderaa_varying_2018]. Vignette evidence from Germany shows that control and economic need shape who is expected to bear the costs of treatment [@baute_healthcare_2025]. In a conjoint experiment applied in Canada, the United Kingdom, Germany, and Switzerland, the results showed a consistent pattern across population where respondents favor less cost-sharing for patients with lower income, older age, chronic illness, exposure to environmental health risks, who maintain a healthy diet and those born in their own country, highlighting some deservingness criteria in their preferences [@baute_does_2026]. In Norway, the willingness to contribute on a solidaristic basis, a dimension of health system legitimacy distinct from satisfaction and from support for state involvement, is explained by both self-interest and ideological beliefs [@martinussen_lets_2022]. These studies concern public or social insurance financed through taxes or premiums. Our scenarios ask instead about paying for others' inclusion within a privately paid service to which the respondent belongs, which, to our knowledge, has not been studied.
 
 **Meritocracy.** Beliefs about meritocracy are among the strongest correlates of attitudes towards redistribution. Perceiving that society is meritocratic reduces support for redistribution [@tejero-peregrina_perceived_2025] and weakens the link between perceived inequality and support for redistributive policies [@garcia-sanchez_attitudes_2020]. Belief that schools are meritocratic legitimizes social class inequality and lowers support for affirmative action in university admission [@batruch_belief_2022]. In Chile, meritocratic beliefs are associated with market justice preferences in health, pensions and education already among school students [@castillo_socialization_2024].
 
@@ -55,15 +55,16 @@ Most of the literature regarding willingness to pay for others' access to servic
 ### Central concepts:
 
 - **Inclusion.** The number of non-paying students that should be admitted to a private school, and the willingness to pay for them.
-- **Willingness to pay.** The additional percentage of the monthly school fee or health
+- **Willingness to pay.** The additional percentage of the monthly school fee or health.
 - **Deservingness.** The criteria people apply when judging who should receive social benefits, following the CARIN framework and its recast as NICER (need, control, effort, reciprocity, attitude, identity) [@oorschot_who_2000; @meuleman_welfare_2020; @knotz_recast_2022].
 - **Meritocracy.** Perceptions and preferences about whether people are rewarded for their effort and talent, and whether it is acceptable that people with rich parents or good contacts do better in life [@castillo_multidimensional_2023].
+- **Market justice** Normative beliefs that legitimize the idea that access to essential social services should be determined according to market-based criteria [@lane_market_1986; @lindh_public_2015].
 - **Political orientation.** Self-placement on a left–right scale, which is associated with redistributive preferences and willingness to pay for public services [@jacques_explaining_2023; @martinussen_lets_2022; @habibov_does_2018].
 - **Objective status**: household income and education.
 - **Subjective status**: self-placement on a 0–10 ladder of social status, which is associated with willingness to pay for public services [@gugushvili_determinants_2022; @azar_income_2018].
 
 
-## Hypotheses (renumerar al final cuando estén todas)
+## Hypotheses
 
 The study has three outcomes (see Measured variables):
 
@@ -73,7 +74,7 @@ The study has three outcomes (see Measured variables):
 
 Each hypothesis is tested separately for each outcome. Unless stated otherwise, hypotheses are directional and hold for $Y_1$ and $Y_2$. For $Y_3$ (health), Blocks A and B are replaced by the health-specific hypotheses HS1–HS12 below.
 
-### Block A: Meritocracy and privilege (@JC)
+### Block A: Meritocracy and privilege 
 
 Perceptions and preferences are measured with the scale of @castillo_multidimensional_2023.
 
@@ -82,20 +83,48 @@ Perceptions and preferences are measured with the scale of @castillo_multidimens
 - **H3 (Meritocracy preference).** Respondents who prefer that effort and talent be rewarded support less inclusion and are willing to pay less: $\beta_{\text{merit pref}} < 0$.
 - **H4 (Privilege preference).** Respondents who find it acceptable that people with rich parents or good contacts do better in life support less inclusion and are willing to pay less: $\beta_{\text{privilege pref}} < 0$. Accepting advantages based on origin implies accepting that access to private services follows the ability to pay.
 
-### Block B: Deservingness orientations (@TU)
+### Block B: Deservingness orientations
+
+These hypotheses are formulated based on the framework proposed by @meuleman_welfare_2020, adding the effort dimension considering @knotz_recast_2022 research.
+
+- **H5 (Control).** Respondents who consider that each person is responsible for their own economic situation support less inclusion and are willing to pay less: $\beta_{\text{control}} < 0$. If being in need is a matter of individual responsibility, the inability to pay is more likely to be seen as deserved.
+
+- **H6 (Attitude).** Respondents who consider that each person should show an attitude of gratitude for social benefits support more inclusion and are willing to pay more: $\beta_{\text{attitude}} > 0$. If there is gratitude towards those who provide the benefit, the inability to pay is more likely to be seen as undeserved.
+
+- {==**H7 (Reciprocity).** Respondents who consider that people must contribute to the system in order to receive benefits support less inclusion and are willing to pay less: $\beta_{\text{reciprocity}} < 0$. If receiving a benefit depends on giving something back to society, the inability to pay is more likely to be seen as deserved.==}{>>TU: 
+Esta es la única hipótesis de la que no estoy completamente seguro ya que cambia la dirección respecto al conjoint, pero mi lógica fue: en el escenario no hay información respecto a la reciprocidad, pero se podría asumir que no hay una contribución al sistema (de los beneficiarios), o al menos que las personas solamente están siendo beneficiarios sin entregar algo a cambio. Por ello, alguien que considere importante la reciprocidad, al no observarla en el escenario, podría estar menos dispuesta a dar de su dinero<<}
 
 
-### Block C: Market justice (@TU)
+- **H8 (Need).** Respondents who consider that economic need is sufficient to receive social benefits support more inclusion and are willing to pay more: $\beta_{\text{need}} > 0$. If there is a situation of need, the inability to pay is more likely to be seen as undeserved.
 
-### Block D: Private-public services (@TU)
+- **H9 (Effort).** Respondents who consider that people should make an effort to improve their economic situation support less inclusion and are willing to pay less: $\beta_{\text{effort}} < 0$. If receiving a benefit depends on individual effort to get ahead, the inability to pay is more likely to be seen as deserved.
 
-### Block E: Political orientation and status (@JC)
+### Block C: Market justice 
 
-- **H_ (Political orientation).** Respondents on the right support less inclusion and are willing to pay less: $\beta_{\text{right}} < 0$. Political orientation is associated with redistributive preferences and willingness to pay for public services [@jacques_explaining_2023; @martinussen_lets_2022; @habibov_does_2018].
-- **H_ (Subjective status).** Respondents with higher subjective social status support less inclusion and are willing to pay less: $\beta_{\text{status}} < 0$. Subjective status is associated with willingness to pay for public services [@gugushvili_determinants_2022; @azar_income_2018].
-- **H_ (Objective status-income).** Respondents with higher household income support less inclusion and are willing to pay less: $\beta_{\text{income}} < 0$. Income is associated with willingness to pay for public services [@azar_income_2018].
-- **H_ (Objective status-education).** Respondents with higher education support more inclusion and are willing to pay more: $\beta_{\text{education}} > 0$. Education is associated with willingness to pay for public services [@gugushvili_determinants_2022] and redistribution in general.
+- **H10 (Market justice).** Respondents who consider it fair that people with higher incomes have access to better social services than those with lower incomes support less inclusion and are less willing to pay: $\beta_{\text{market justice}} < 0$. If receiving a benefit depends on one's ability to pay, the inability to pay is more likely to be seen as deserved [@lindh_public_2015].
 
+### Block D: Private-public services 
+
+- **H11 (School dependence).** Respondents who attended public schools support more inclusion and are willing to pay more: $\beta_{\text{school dependence}} > 0$.
+
+- **H12 (Healthcare dependence).** Respondents who are enrolled in the public health system support more inclusion and are willing to pay more: $\beta_{\text{healthcare dependence}} > 0$.
+
+### Block E: Political orientation and status 
+
+- **H13 (Political orientation).** Respondents on the right support less inclusion and are willing to pay less: $\beta_{\text{right}} < 0$. Political orientation is associated with redistributive preferences and willingness to pay for public services [@jacques_explaining_2023; @martinussen_lets_2022; @habibov_does_2018].
+- **H14 (Subjective status).** Respondents with higher subjective social status support less inclusion and are willing to pay less: $\beta_{\text{status}} < 0$. Subjective status is associated with willingness to pay for public services [@gugushvili_determinants_2022; @azar_income_2018].
+- **H15 (Objective status-income).** Respondents with higher household income support less inclusion and are willing to pay less: $\beta_{\text{income}} < 0$. Income is associated with willingness to pay for public services [@azar_income_2018].
+- **H16 (Objective status-education).** Respondents with higher education support more inclusion and are willing to pay more: $\beta_{\text{education}} > 0$. Education is associated with willingness to pay for public services [@gugushvili_determinants_2022] and redistribution in general.
+
+### Block F: Moderation
+
+This section presents three moderation hypotheses, which examine the interaction between public-private services (Block D) and: 1) perceptions of meritocracy, 2) perceptions of privilege (Block A), and 3) need (Block B). Public-private services include education and health care, but since the same directionality is expected, each hypothesis considers both domains, summarizing them as *public/private dependence*.
+
+- {==**H17 (private dependence x merit perc).** People linked to the private system support less inclusion and are willing to pay less than those linked to the public system, and this difference will be larger as the perception of merit increases: $\beta_{\text{private dependence x merit perc}} < 0$.==}{>>TU: Aquí cambié deliberadamente la categoría de referencia pero solamente por un tema de claridad de la hipótesis, ya que si no debería declararse una atenuación del efecto principal y me parecía enrevesado<<}
+
+- **H18 (public dependence x privilege perc).** People linked to the public system support more inclusion and are willing to pay more than those linked to the private system, and this difference will be larger as the perception of privilege increases: $\beta_{\text{public dependence x privilege perc}} > 0$.
+
+- **H19 (public dependence x need).** People linked to the public system support more inclusion and are willing to pay more than those linked to the private system, and this difference will be larger as agreement with need as a deservingness criterion increases: $\beta_{\text{public dependence x need}} > 0$.
 
 # Design plan
 
@@ -159,7 +188,7 @@ None.
 
 *Note.* Items are listed in their order of presentation in the survey. Item ids (`dec_1`–`dec_3`) and outcome labels ($Y_1$–$Y_3$) follow an earlier version of the questionnaire, in which the education items came before the health item.
 
-**Predictors.** Deservingness items (Block A) and the meritocracy scale `merit_1`–`merit_8` (Block B), all on a 5-point agreement scale (1 = Strongly disagree, 5 = Strongly agree), with "Don't know" and "Prefer not to answer" options.
+**Predictors.** Deservingness items (Block A), the meritocracy scale `merit_1`–`merit_8` (Block B), and the market justice items `mj_1` and `mj_2` (Block C), which ask whether it is fair that people with higher incomes have access to better health care (`mj_1`) and better education for their children (`mj_2`) than people with lower incomes. All are answered on a 5-point agreement scale (1 = Strongly disagree, 5 = Strongly agree), with "Don't know" and "Prefer not to answer" options.
 
 **Controls.** Sex (`sexo`), age (from `year_of_birth`), education (`education`), household income (`income`), subjective social status (`estatus_subjetivo`, 0–10), political orientation (`posicion_politica`, 0–10, left–right), health insurance (`salud_prov`: FONASA / Isapre), type of school attended (`educ_prov`: private / subsidized / public) and survey form (`version_encuesta`: A / B; see Study design).
 
@@ -171,6 +200,8 @@ Deservingness orientations and meritocracy beliefs are treated as latent factors
 
 **Meritocracy and privilege (H1–H4).** A model with four correlated factors, following @castillo_multidimensional_2023: meritocracy perception (`merit_1`, `merit_2`), privilege perception (`merit_3`, `merit_4`), meritocracy preference (`merit_5`, `merit_6`) and privilege preference (`merit_7`, `merit_8`).
 
+**Market justice (H10).** Market justice is an index based on the health and education items: the mean of `mj_1` and `mj_2`, ranging from 1 to 5, so that higher values mean stronger market justice preferences. It is computed only for respondents who answer both items and enters the models as an observed variable, not as a latent factor. We report the correlation between the two items and the Spearman–Brown reliability of the index.
+
 **Model fit.** Fit is evaluated with CFI and TLI (≥ .95 good, ≥ .90 acceptable), RMSEA (≤ .06 good, ≤ .08 acceptable) and SRMR (≤ .08). If fit is not acceptable, we inspect modification indices and add only theoretically justified residual correlations (for example, between reverse-coded items), and report every modification. No factor used in a confirmatory hypothesis is dropped. We report standardized loadings, factor correlations and the composite reliability (ω) of each factor. As a further check, we test measurement invariance across the two survey forms (configural, metric and scalar), because the order of the modules differs between forms (see Study design).
 
 **Use in the analyses.** The measurement models are first estimated on their own to assess fit and invariance. In the confirmatory analyses they are not replaced by scores: they are incorporated into the structural equation models described in the Analysis plan, so that the latent factors predict the outcomes directly and the estimates are corrected for measurement error. Factor scores and mean indices are used only in robustness checks and where a latent specification is not feasible (see Statistical models).
@@ -181,11 +212,13 @@ Deservingness orientations and meritocracy beliefs are treated as latent factors
 
 All confirmatory models are estimated in a structural equation modelling (SEM) framework in `lavaan` [@rosseel_lavaan_2012]. Each model combines the measurement models described in Indices with a structural part in which the outcome is regressed on the latent factors and on the observed covariates (status, political orientation and controls). Indicators are ordinal and outcomes and covariates are treated as continuous; models are estimated with WLSMV, which yields robust standard errors, and with survey weights if the panel provider supplies them. One model is estimated per outcome. We report the fit of each full model with the criteria given in Indices, and unstandardized and standardized structural coefficients.
 
-For $Y_1$ and $Y_2$ we estimate three models:
+For $Y_1$ and $Y_2$ we estimate four models:
 
-1. **Model A:** the deservingness measurement model, with the five confirmatory factors (and identity) predicting the outcome jointly, plus controls (tests Block B).
+1. **Model A:** the deservingness measurement model, with the five confirmatory factors {==(and identity)==}{>>TU: no tenemos hipótesis para identidad<<} predicting the outcome jointly, plus controls (tests Block B).
+
 2. **Model B:** the meritocracy measurement model, with the four factors predicting the outcome jointly, plus controls (tests H1–H4).
-3. **Model C:** both measurement models, with all factors predicting the outcome jointly, plus controls (robustness).
+3. **Model C:** the market justice index predicting the outcome, plus controls (tests H10). This model has no latent variables and is estimated as a regression with robust (HC2) standard errors.
+4. **Model D:** both measurement models, with all factors predicting the outcome jointly, plus controls (robustness).
 
 **Health models ($Y_3$).** Subjective status and political orientation may shape willingness to pay partly through deservingness orientations and meritocracy beliefs, so their total associations are estimated before those beliefs are added:
 
@@ -193,7 +226,7 @@ For $Y_1$ and $Y_2$ we estimate three models:
 2. **Model S2:** Model S1 plus both measurement models, with the six deservingness factors and the four meritocracy and privilege factors predicting $Y_3$ jointly (tests HS1–HS5, HS9–HS10).
 3. **Model S3:** Model S2 plus the interactions meritocracy perception × status, control × Isapre and reciprocity × Isapre (tests HS11–HS12).
 
-**Interactions with latent factors (Model S3).** Interactions with health insurance (HS12) are estimated as a multigroup SEM by insurance type (Isapre / FONASA), with loadings and thresholds constrained to be equal across groups; the hypothesis is tested with a one-sided Wald test of the difference between the group-specific coefficients of control and reciprocity. The interaction between meritocracy perception and status (HS11) is estimated with a latent product term built from double-mean-centred product indicators. If this model does not converge, it is estimated by OLS on standardized factor scores with their product term, and we report which specification was used.
+{==**Interactions with latent factors (Model S3).**==}{>>TU: No habíamos hablado sobre estas interacciones, si las vamos a testear creo que convendría hipotetizarlas<<} Interactions with health insurance (HS12) are estimated as a multigroup SEM by insurance type (Isapre / FONASA), with loadings and thresholds constrained to be equal across groups; the hypothesis is tested with a one-sided Wald test of the difference between the group-specific coefficients of control and reciprocity. The interaction between meritocracy perception and status (HS11) is estimated with a latent product term built from double-mean-centred product indicators. If this model does not converge, it is estimated by OLS on standardized factor scores with their product term, and we report which specification was used.
 
 Status and political orientation are standardized before forming interactions. Respondents who do not place themselves on the left–right scale are excluded from these models; as a robustness check, they are kept with an indicator for non-placement. As a further robustness check, household income replaces subjective status.
 
@@ -247,4 +280,4 @@ Introduction to the education items: *"En Chile se está aplicando una política
 
 : Outcome items in the original Spanish, in order of presentation. Non-response option: "Prefiero no responder". {#tbl-outcomes-es}
 
-Response labels of the agreement scale used for the predictors: 1 = "Muy en desacuerdo", 5 = "Muy de acuerdo"; additional options "No sé" and "Prefiero no responder".
+Each question is answered using a continuous slider ranging from 0 to 100, expressed as frequencies (`dec_1` ) and percentages (`dec_2` and `dec_3`); additional options "No sé" and "Prefiero no responder".
