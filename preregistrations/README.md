@@ -18,3 +18,10 @@ Preregistrations of the JusMer survey studies (Fondecyt N° 1250518), written in
 | Version | HTML | PDF |
 |---|---|---|
 | With authors | [HTML](https://jus-mer.github.io/survey-jusmer/preregistrations/out-of-pocket/osf-preregistration_JUSMER_pocket_2026.html) | [PDF](https://jus-mer.github.io/survey-jusmer/preregistrations/out-of-pocket/osf-preregistration_JUSMER_pocket_2026.pdf) |
+
+
+## Deservingness scale
+
+**Deservingness scale: Adaptation and validation of the CARIN deservingness scale with an effort dimension.** [`deservingness-scale/`](deservingness-scale/)
+
+| Anonymized | [HTML](https://jus-mer.github.io/survey-jusmer/preregistrations/deservingness-scale/osf-preregistration_deservingness_anonymized_2026.html) | [PDF](https://jus-mer.github.io/survey-jusmer/preregistrations/deservingness-scale/osf-preregistration_deservingness_2026.pdf) |
