@@ -286,6 +286,35 @@ ranking <- cbind("N" = seq_len(nrow(ranking)), ranking)
 knitr::kable(ranking, col.names = c("N", "Model", "Item english", "Item spanish"))
 ```
 
+### Willingness to pay scenarios
+
+This battery seeks to answer how far people support opening privately paid services to those who cannot afford them, and how much they are willing to pay out of their own pocket to make that possible. It presents hypothetical scenarios in two domains. In health, respondents imagine that their private health insurance plan (Isapre) is considering admitting 10% of people who cannot afford it, and state how much more of their contribution they would pay. In education, respondents imagine that their child attends a private school with 100 students, state how many students should be admitted without paying, and how much more of the monthly fee they would pay to support them. This separates support for including non-paying members from the willingness to bear its cost (see @tbl-wtp).
+
+The module is introduced as follows:
+
+> Phrasing english: The following questions present hypothetical situations about access to education and health services. In each case, we ask you to imagine that you are in the situation described and indicate what you would do. There are no right or wrong answers; we only want to know your opinion.
+
+> Phrasing spanish: Las siguientes preguntas presentan situaciones hipotéticas sobre el acceso a servicios de educación y salud. En cada caso, le pedimos que imagine que usted está en la situación descrita e indique qué haría. No hay respuestas correctas ni incorrectas; solo queremos conocer su opinión.
+
+The two education items are preceded by an additional sentence:
+
+> Phrasing english: In Chile, a policy is being implemented under which private schools must accept a percentage of students who cannot pay. In this regard:
+
+> Phrasing spanish: En Chile se está aplicando una política en que los colegios privados deben aceptar a un porcentaje de estudiantes que no pueden pagar. Al respecto:
+
+```{r}
+#| label: tbl-wtp
+#| tbl-cap: "Willingness to pay items"
+#| echo: false
+#| message: false
+#| warning: false
+
+wtp <- read.csv(here::here("..", "input", "tbl", "willingness-pay.csv"))
+knitr::kable(wtp, col.names = c("Dimension", "Item english", "Item spanish"))
+```
+
+The items are listed in their order of presentation: the health scenario comes first, followed by the two education items. All three are answered on a slider from 0 to 100 in steps of 5, with a separate "Prefer not to answer" (Prefiero no responder) option. In the question on the admission of non-paying students, the scale represents a number of students, whereas in the two willingness to pay questions it represents a percentage: of the monthly school fee in education and of the health insurance contribution in health. The question on willingness to pay in education is shown only to respondents who would admit at least one non-paying student.
+
 ### Deservingness
 
 The deservingness scale is based on the conceptual and empirically validated proposal by @meuleman_welfare_2020, which allows for an empirical study of the normative criteria that citizens apply to determine who is eligible for social protection. The framework is built upon the operationalization of five central concepts:
