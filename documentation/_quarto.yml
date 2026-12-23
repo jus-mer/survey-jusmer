@@ -18,14 +18,13 @@ book:
   chapters:
     - index.qmd
     - 01-antecedents.qmd
-    - 02-survey-desing.qmd
-    - 03-questionnaire-desing.qmd
-    - 05-survey-implementation.qmd
-    - 06-database.qmd
-    - 07-etichs.qmd
-    - 08-codebook.qmd
-    - 09-appendix.qmd
-    - 10-appendix.qmd
+    - 02-study-desing.qmd
+    - 03-survey-desing.qmd
+    - 04-survey-implementation.qmd
+    - 05-database.qmd
+    - 06-codebook.qmd
+    - 07-appendix.qmd
+    - 08-appendix.qmd
     
   search:
     location: sidebar

@@ -12,7 +12,7 @@ This section is divided in two parts: the first part describes the survey progra
 ## Survey Programming and technical aspects
 
 - Survey:
-  - Surveydown
+  - Surveydown: The survey was programmed through [surveydown](https://surveydown.org/), an open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.
   - Conjoint:
     - Randomization attributes
 
@@ -28,8 +28,7 @@ This section is divided in two parts: the first part describes the survey progra
 
       - `cbc_attr_order`: order in which the 7 attribute rows were displayed to the respondent (fixed across all their tasks), one letter per attribute, e.g. `RAIESNC`.
       - `cbc_attr_order_levels`: every profile shown (practice task and tasks 1–6, applicants A and B: 14 profiles), separated by `|`. Each profile lists its attributes in display order, each letter followed by its level number, e.g. `q1_A:R2A1I3E2S1N2C2` (task 1, applicant A: did not volunteer, sees the scholarship as help they are grateful for, born in Peru, studies as much as classmates, man, household makes ends meet comfortably, did not apply in time to other scholarships).
-    - names constraint randomization
-    - intra respondent reliability
+    - To evaluate intra-response reliability [ref], the randomization of items from the first task was repeated in the sixth task, with the positions of the profiles swapped. In other words, Task 1 and Task 6 share the same distribution of characteristics, but in different positions (left–right).
     - Once the respondent finishes answering the conjoint questions, a transition screen will appear, and it will no longer be possible to return to the previous questions.
   - Questionnaire:
     - Randomization: there are two versions of the survey (A and B). Each respondent is randomly assigned to one of them with equal probability when the session starts, and the assigned version is stored in the variable `version_encuesta`. If a respondent resumes the survey (cookies), the version already stored is kept, so they cannot switch versions halfway through.

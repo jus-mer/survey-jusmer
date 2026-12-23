@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>4&nbsp; Survey implementation – JUSMER Survey Methodological Manual</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./05-database.html" rel="next">
+<link href="./03-survey-desing.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-01bdb251db44ced9d768800fdeac758f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="justify.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-survey-implementation.html"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Survey implementation</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">JUSMER Survey Methodological Manual</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://jus-mer.com/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-git"></i></a>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Presentation</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-antecedents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Background</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-study-desing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Study design</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-survey-desing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Survey design</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-survey-implementation.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Survey implementation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-database.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data base</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-codebook.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Codebook</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Appendix</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-appendix.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Appendix: D-efficient estimation</span></span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#survey-programming-and-technical-aspects" id="toc-survey-programming-and-technical-aspects" class="nav-link active" data-scroll-target="#survey-programming-and-technical-aspects"><span class="header-section-number">4.1</span> Survey Programming and technical aspects</a></li>
+  <li><a href="#fieldwork" id="toc-fieldwork" class="nav-link" data-scroll-target="#fieldwork"><span class="header-section-number">4.2</span> Fieldwork</a>
+  <ul class="collapse">
+  <li><a href="#soft-launch-1" id="toc-soft-launch-1" class="nav-link" data-scroll-target="#soft-launch-1"><span class="header-section-number">4.2.1</span> Soft launch 1</a></li>
+  </ul></li>
+  <li><a href="#quality-control" id="toc-quality-control" class="nav-link" data-scroll-target="#quality-control"><span class="header-section-number">4.3</span> Quality Control</a>
+  <ul class="collapse">
+  <li><a href="#monitor-indicators" id="toc-monitor-indicators" class="nav-link" data-scroll-target="#monitor-indicators"><span class="header-section-number">4.3.1</span> Monitor indicators</a></li>
+  <li><a href="#response-patterns" id="toc-response-patterns" class="nav-link" data-scroll-target="#response-patterns"><span class="header-section-number">4.3.2</span> Response patterns</a></li>
+  <li><a href="#combined-assessment" id="toc-combined-assessment" class="nav-link" data-scroll-target="#combined-assessment"><span class="header-section-number">4.3.3</span> Combined assessment</a></li>
+  </ul></li>
+  <li><a href="#fieldwork-performance-indicators" id="toc-fieldwork-performance-indicators" class="nav-link" data-scroll-target="#fieldwork-performance-indicators"><span class="header-section-number">4.4</span> Fieldwork Performance Indicators</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="imp-instrument" class="quarto-section-identifier"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Survey implementation</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This section is divided in two parts: the first part describes the survey programming and technical integration, while the second part focuses on fieldwork, quality control, and fieldwork performance indicators.</p>
+<section id="survey-programming-and-technical-aspects" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="survey-programming-and-technical-aspects"><span class="header-section-number">4.1</span> Survey Programming and technical aspects</h2>
+<ul>
+<li>Survey:
+<ul>
+<li>Surveydown: The survey was programmed through <a href="https://surveydown.org/">surveydown</a>, an open-source platform for making programmable, markdown-based surveys with R, Quarto, Shiny, and PostgreSQL.</li>
+<li>Conjoint:
+<ul>
+<li><p>Randomization attributes</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 27%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th style="text-align: center;">Letter</th>
+<th>Levels</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sex</td>
+<td style="text-align: center;">S</td>
+<td>1. Hombre<br>2. Mujer</td>
+</tr>
+<tr class="even">
+<td>Need</td>
+<td style="text-align: center;">N</td>
+<td>1. Dificultad<br>2. Holgura</td>
+</tr>
+<tr class="odd">
+<td>Identity</td>
+<td style="text-align: center;">I</td>
+<td>1. Chile<br>2. Venezuela<br>3. Perú</td>
+</tr>
+<tr class="even">
+<td>Control</td>
+<td style="text-align: center;">C</td>
+<td>1. Postuló a otras becas pero no obtuvo financiamiento<br>2. No alcanzó a postular a tiempo a otras becas</td>
+</tr>
+<tr class="odd">
+<td>Effort</td>
+<td style="text-align: center;">E</td>
+<td>1. Más que sus compañeros<br>2. Igual que sus compañeros<br>3. Menos que sus compañeros</td>
+</tr>
+<tr class="even">
+<td>Reciprocity</td>
+<td style="text-align: center;">R</td>
+<td>1. Ha hecho voluntariado<br>2. No ha hecho voluntariado</td>
+</tr>
+<tr class="odd">
+<td>Attitude</td>
+<td style="text-align: center;">A</td>
+<td>1. Una ayuda que agradece<br>2. Algo que se merece</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>cbc_attr_order</code>: order in which the 7 attribute rows were displayed to the respondent (fixed across all their tasks), one letter per attribute, e.g.&nbsp;<code>RAIESNC</code>.</li>
+<li><code>cbc_attr_order_levels</code>: every profile shown (practice task and tasks 1–6, applicants A and B: 14 profiles), separated by <code>|</code>. Each profile lists its attributes in display order, each letter followed by its level number, e.g.&nbsp;<code>q1_A:R2A1I3E2S1N2C2</code> (task 1, applicant A: did not volunteer, sees the scholarship as help they are grateful for, born in Peru, studies as much as classmates, man, household makes ends meet comfortably, did not apply in time to other scholarships).</li>
+</ul></li>
+<li><p>To evaluate intra-response reliability [ref], the randomization of items from the first task was repeated in the sixth task, with the positions of the profiles swapped. In other words, Task 1 and Task 6 share the same distribution of characteristics, but in different positions (left–right).</p></li>
+<li><p>Once the respondent finishes answering the conjoint questions, a transition screen will appear, and it will no longer be possible to return to the previous questions.</p></li>
+</ul></li>
+<li>Questionnaire:
+<ul>
+<li>Randomization: there are two versions of the survey (A and B). Each respondent is randomly assigned to one of them with equal probability when the session starts, and the assigned version is stored in the variable <code>version_encuesta</code>. If a respondent resumes the survey (cookies), the version already stored is kept, so they cannot switch versions halfway through.
+<ul>
+<li>Both versions share the same beginning (consent → general information → conjoint → transition screen) and the same ending (final sociodemographic questions); they differ only in the order of the four thematic modules in between:</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Order</th>
+<th>Version A</th>
+<th>Version B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td>Meritocracy</td>
+<td>Deservingness</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td>Attitudes towards inequality</td>
+<td>Perception of public and private services</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td>Perception of public and private services</td>
+<td>Attitudes towards inequality</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td>Deservingness</td>
+<td>Meritocracy</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Modules and their pages in <code>survey.qmd</code>: Meritocracy = <code>merit_page_1</code>, <code>merit_page_2</code>; Attitudes towards inequality = <code>clasicos</code>, <code>reflex</code>, <code>prospective</code>, <code>ranking</code>; Perception of public and private services = <code>decomodifica</code>, <code>lucro</code>; Deservingness = <code>deserve_1</code> to <code>deserve_7</code>.</li>
+<li>The routing between modules is implemented with <code>sd_skip_if()</code> in <code>app.R</code> (forward jumps) and the <code>page_next</code> of <code>sd_nav()</code> in <code>survey.qmd</code> (backward jumps), since <code>sd_skip_if()</code> can only jump to pages that come later in <code>survey.qmd</code>.</li>
+</ul></li>
+<li>Ranking of public investment areas (<code>ranking_politicas</code>): the order in which its 5 items are displayed is randomized for each respondent, and kept if the respondent resumes the survey (cookies). Answers are stored one variable per area (<code>ranking_politicas_educacion</code>, <code>ranking_politicas_salud</code>, etc.), regardless of the order shown.
+<ul>
+<li><code>ranking_order</code>: order in which the 5 rows were displayed, one letter per area: E = Educación (education), H = Salud (health), P = Pensiones (pensions), S = Salas cunas (nurseries), C = Carreteras (roads). E.g. <code>HCESP</code> means Salud was shown first and Pensiones last.</li>
+</ul></li>
+<li>Migration (<code>pais_madre</code>): added on November 23, 2026, during fieldwork, on the final page right after <code>educ_padres</code>. It asks “¿En qué país vivía su madre cuando usted nació?” with the categories 1 = Chile, 2 = Venezuela, 3 = Bolivia, 4 = Perú, 5 = Colombia, 6 = Haití, 7 = Ecuador, 8 = Argentina, 9 = República Dominicana, 10 = España, 11 = Brasil, 12 = Cuba, 13 = Paraguay and 14 = Otro. It is required.
+<ul>
+<li>If the respondent chooses “Otro”, an optional text box (<code>pais_madre_otro</code>) appears to specify the country.</li>
+<li>Respondents who completed the survey before that date have both variables empty.</li>
+</ul></li>
+</ul></li>
+<li>Redirects: at the end of the survey, respondents are sent back to the fieldwork company’s panel (Nicequest) so it can assign the reward for participating. Each respondent arrives with their panel identifier in the survey link (<code>?id_user=...</code>), which is stored in the variable <code>id_user</code> and sent back as the <code>ticket</code> parameter of the redirect.
+<ul>
+<li>Complete: when the respondent reaches the final page (<code>end_normal</code>), after a 3-second countdown, they are redirected to <code>https://transit.nicequest.com/transit/participation?tp=co_0&amp;c=ok&amp;ticket=&lt;id_user&gt;</code>.</li>
+<li>Quotafull: <code>app.R</code> includes a quota filter that, after the page <code>demographics</code>, sends respondents whose quota cell is full to the page <code>end_quotafull</code>, which redirects them after a 3-second countdown with <code>tp=qf_1</code>. The filter compares the answers to <code>sexo</code>, <code>year_of_birth</code> and <code>education</code> with targets counted in the database, where complete responses are the rows that reached the final page (<code>time_p_end_normal</code> not empty). The filter remained disabled throughout wave 1 (<code>cuotas_activas &lt;- FALSE</code>), and the quotas were controlled by Netquest with its panel profile (see <a href="03-survey-desing.html#sec-educ-sources" class="quarto-xref"><span>Section 3.6.1</span></a>).
+<ul>
+<li>Quotas are defined by category (e.g.&nbsp;women, men, age group, educational level), each with a target number of complete responses; a respondent is filtered out if any of the categories they belong to has already reached its target.</li>
+<li>Complete responses are counted in the database as those that reached the final page (<code>time_p_end_normal</code> not empty).</li>
+</ul></li>
+<li>Filterout: respondents who do not accept the informed consent are sent to the page <code>end_consent</code>, which redirects them after a 3-second countdown to <code>https://transit.nicequest.com/transit/participation?tp=fo_0&amp;c=ok&amp;ticket=&lt;id_user&gt;</code>.</li>
+<li>Without an <code>id_user</code> in the link (e.g.&nbsp;local tests), no redirect is made and the final page only shows a closing message.</li>
+</ul></li>
+</ul></li>
+<li>Deployment:
+<ul>
+<li>Platform: the survey application (<code>app.R</code> and <code>survey.qmd</code>) runs on Posit Connect Cloud (<code>connect.posit.cloud</code>), account <code>jus-mer</code>, under the title “Encuesta JUSMER - Ola 1”. The database credentials and the reCAPTCHA secret are defined as environment variables of the deployment and are not stored in the repository.</li>
+<li>Paid account: Connect Cloud measures the computing time of each application in usage credits. Credits accrue while the application is running, at a rate that depends on the CPU and memory assigned to it, and each plan includes a monthly maximum. Under the free plan, an application stops running when the monthly credits are exhausted and remains unavailable until the next usage period. Because the credits of the free plan were not sufficient to keep the survey available during fieldwork, the account was moved to the paid basic plan on november 2026.</li>
+<li>Loading screen: the <code>waiter</code> package displays a loading screen while the application starts.</li>
+</ul></li>
+<li>Data:
+<ul>
+<li>Supabase</li>
+<li>Server:
+<ul>
+<li>On October 6, 2026, the server hosting the survey was switched to Supabase’s Ohio data center to improve the survey’s loading speed</li>
+</ul></li>
+<li>data connection</li>
+<li>conjoint attributes registration</li>
+</ul></li>
+</ul>
+</section>
+<section id="fieldwork" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="fieldwork"><span class="header-section-number">4.2</span> Fieldwork</h2>
+<section id="soft-launch-1" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="soft-launch-1"><span class="header-section-number">4.2.1</span> Soft launch 1</h3>
+<p>The first soft launch was fielded by Netquest on October 30, 2026 (from 16:52, Chile time) and October 31 (a second invitation wave between 10:00 and 12:30), with a target of 500 complete responses.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 38%">
+<col style="width: 38%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: center;">Netquest</th>
+<th style="text-align: center;">In our database</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Complete responses</td>
+<td style="text-align: center;">518</td>
+<td style="text-align: center;">469</td>
+</tr>
+<tr class="even">
+<td>Completes missing from our database</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">59 (52 with partial answers, 7 with no record at all)</td>
+</tr>
+<tr class="odd">
+<td>Incomplete responses (dropouts)</td>
+<td style="text-align: center;">564</td>
+<td style="text-align: center;">165</td>
+</tr>
+<tr class="even">
+<td>Dropouts missing from our database</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">399 (no record at all)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><strong>What happened:</strong> the survey connected to Supabase through the transaction pooler (port 6543). In this mode, queries sent at the same time by different sessions can get mixed up. At 17:14 on October 30, one of these mix-ups left the database connection of an R process stuck. From then on, that process could no longer write to the database, while the survey kept working for the respondents:</p>
+<ul>
+<li>Respondents already answering stopped being saved without any visible error, because surveydown catches failed writes and discards them without retrying. That is why 52 respondents finished the survey (and Netquest counts them as complete) but only part of their answers was stored. 7 more have no record at all.</li>
+<li>New respondents assigned to a stuck process could not start the survey: the Connect Cloud log records 2,673 failed session starts. These are the 399 dropouts with no record in our database, many of whom tried several times.</li>
+<li>Connect Cloud kept starting new R processes as more people arrived (17 between 16:52 and 20:34), and each one worked until it hit its own mix-up. The stuck processes were only stopped at 09:49 on October 31, and the second wave ran without problems.</li>
+</ul></li>
+<li><p><strong>How far the 52 partial responses were saved:</strong> all of them started on October 30, most of them (45) between 17:00 and 20:00, and all of them finished the survey according to Netquest. The table shows the last block of the survey with saved answers, that is, where the database stopped saving them, not where they dropped out. Thematic modules are listed by their position in the survey, and each row names the module shown in that position in each version.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 27%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Last block with saved answers</th>
+<th style="text-align: center;">Version A</th>
+<th style="text-align: center;">Version B</th>
+<th style="text-align: center;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Consent (nothing saved afterwards)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td>General information</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="odd">
+<td>Conjoint</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">13</td>
+</tr>
+<tr class="even">
+<td>1st thematic module (A: Meritocracy; B: Deservingness)</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr class="odd">
+<td>2nd thematic module (A: Attitudes; B: Perception of services)</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+</tr>
+<tr class="even">
+<td>3rd thematic module (A: Perception of services; B: Attitudes)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td>4th thematic module (A: Deservingness; B: Meritocracy)</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">15</td>
+</tr>
+<tr class="even">
+<td>Final sociodemographic questions</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: center;"><strong>22</strong></td>
+<td style="text-align: center;"><strong>30</strong></td>
+<td style="text-align: center;"><strong>52</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>35 of the 52 have the full conjoint (all six tasks), but only 1 has the final sociodemographic questions.</li>
+<li>That last case has all its answers except the consent, which was not saved, so it does not count as a complete response.</li>
+</ul></li>
+<li><p><strong>Data:</strong> answers that were not written at the time cannot be recovered. The 52 partial responses are kept and flagged as interrupted by a technical failure, not as dropouts.</p></li>
+<li><p><strong>Solution, before the next wave:</strong></p>
+<ul>
+<li>Upgrade Supabase to the paid Pro plan, and adjust the instance and the pool size to the expected number of simultaneous connections.</li>
+<li>Switch the survey to the session pooler (port 5432). Each R connection then keeps its own Postgres connection, so queries can no longer get mixed up.</li>
+<li>Resume a session from cookies only when the <code>id_user</code> in the link matches the one stored in the browser. Otherwise a new session is started.</li>
+<li>Monitor the Connect Cloud log during the first hour of each wave, and restart the app if errors appear. Ask Netquest to send invitations in smaller batches.</li>
+<li>A second soft launch with a new target of 500 complete responses to evaluate the changes.</li>
+</ul></li>
+</ul>
+</section>
+</section>
+<section id="quality-control" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="quality-control"><span class="header-section-number">4.3</span> Quality Control</h2>
+<p>The indicators below are computed on the 469 complete responses stored in the database since October 29, 2026, as of october 31 (245 in version A and 224 in version B).</p>
+<section id="monitor-indicators" class="level3" data-number="4.3.1">
+<h3 data-number="4.3.1" class="anchored" data-anchor-id="monitor-indicators"><span class="header-section-number">4.3.1</span> Monitor indicators</h3>
+<p>The survey tracks five quality indicators for complete responses:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Indicator</th>
+<th>Definition</th>
+<th style="text-align: center;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Attention check</td>
+<td>Leaves <code>attention_check</code> blank, as the question asks</td>
+<td style="text-align: center;">79.3% pass</td>
+</tr>
+<tr class="even">
+<td>Manipulation check</td>
+<td>Correctly identifies the conjoint task (<code>manip_check</code> = split a scholarship between two applicants)</td>
+<td style="text-align: center;">80.4% pass</td>
+</tr>
+<tr class="odd">
+<td>Speeders</td>
+<td>Duration below one third of the median (16.6 min, so below 5.5 min)</td>
+<td style="text-align: center;">3.4%</td>
+</tr>
+<tr class="even">
+<td>Straightlining</td>
+<td>Same answer in all valid items of the Deservingness battery (at least 10 items)</td>
+<td style="text-align: center;">1.7%</td>
+</tr>
+<tr class="odd">
+<td>High NS/NR</td>
+<td>More than 25% of the scale items answered “No sabe” or “Prefiero no responder”</td>
+<td style="text-align: center;">1.3%</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="response-patterns" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="response-patterns"><span class="header-section-number">4.3.2</span> Response patterns</h3>
+<p>Careless response patterns in the Likert items (straight lines, zigzags or any repeated sequence) are detected with the R package <code>responsePatterns</code>. It combines two methods: the auto-correlations of each person’s answers across items (<code>rp.acors()</code>) and the search for repeated sequences (<code>rp.patterns()</code>). Three analyses are run:</p>
+<ul>
+<li>All 37 Likert items in the order they were presented, separately for version A and version B.</li>
+<li>The 15-item Deservingness battery on its own.</li>
+</ul>
+<p>A case is flagged when it is at or above the 95th percentile of either method in at least one analysis. 52 cases are flagged (11.1%): 38 in one analysis and 14 in two. Since the cut-off is a percentile, about 5% of cases are always above it in each analysis. The flag identifies cases to review, not cases to exclude automatically.</p>
+</section>
+<section id="combined-assessment" class="level3" data-number="4.3.3">
+<h3 data-number="4.3.3" class="anchored" data-anchor-id="combined-assessment"><span class="header-section-number">4.3.3</span> Combined assessment</h3>
+<p>Flagged response patterns are related to the other indicators. Among flagged cases, 42.3% fail the attention check and 9.6% are speeders, compared with 18.0% and 2.6% among the rest.</p>
+<p>Each complete response is classified by the number of careless-responding indicators it meets: failing the attention check, speeding, a flagged response pattern, straightlining and high NS/NR. The manipulation check is not counted, because it measures understanding of the conjoint task rather than careless responding; it is reported separately.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Classification</th>
+<th>Criterion</th>
+<th style="text-align: center;">Cases</th>
+<th style="text-align: center;">%</th>
+<th style="text-align: center;">Fail manipulation check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Valid</td>
+<td>No indicator</td>
+<td style="text-align: center;">336</td>
+<td style="text-align: center;">71.6%</td>
+<td style="text-align: center;">58</td>
+</tr>
+<tr class="even">
+<td>Possible problem</td>
+<td>One indicator</td>
+<td style="text-align: center;">97</td>
+<td style="text-align: center;">20.7%</td>
+<td style="text-align: center;">24</td>
+</tr>
+<tr class="odd">
+<td>Problem</td>
+<td>Two or more indicators</td>
+<td style="text-align: center;">36</td>
+<td style="text-align: center;">7.7%</td>
+<td style="text-align: center;">10</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td></td>
+<td style="text-align: center;"><strong>469</strong></td>
+<td style="text-align: center;"><strong>100%</strong></td>
+<td style="text-align: center;"><strong>92</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Possible problem:</strong> most cases only fail the attention check (64) or only have a flagged response pattern (27). The rest are 3 with high NS/NR, 2 speeders and 1 straightliner.</li>
+<li><strong>Problem:</strong> the most frequent combinations are attention check + response pattern (14), attention check + speeder (9), attention check + response pattern + straightlining (4) and attention check + speeder + response pattern (3).</li>
+</ul>
+</section>
+</section>
+<section id="fieldwork-performance-indicators" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="fieldwork-performance-indicators"><span class="header-section-number">4.4</span> Fieldwork Performance Indicators</h2>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./03-survey-desing.html" class="pagination-link" aria-label="Survey design">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Survey design</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./05-database.html" class="pagination-link" aria-label="Data base">
+        <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Data base</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Project “Market Justice and the Deservingness of Social Welfare”</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>This book was built with <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

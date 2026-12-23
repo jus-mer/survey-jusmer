@@ -1,5 +1,5 @@
 ---
-title: "Questionnaire design"
+title: "Study design"
 format:
   html:
     toc: true
@@ -16,6 +16,13 @@ First, the ethical considerations for the proper administration of the survey ar
 ## Ethics certification and informed consent
 
 The research project, as well as the survey, was submitted for review to the Research Ethics Committee of the Faculty of Social Sciences at the University of Chile and was approved under number 23-33/2025.
+
+<iframe 
+  src="input/informe_aprobatorio.pdf" 
+  width="100%" 
+  height="800px"
+  style="border: none;">
+</iframe>
 
 To conduct the survey, an informed consent form was developed that details the questionnaire administration process; this form must be provided to respondents to obtain their consent to participate in the survey.
 
